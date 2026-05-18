@@ -1,4 +1,4 @@
-function AdminLayout({ page, setPage, children }) {
+function AdminLayout({ page, setPage, onClientClick, children }) {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
@@ -30,12 +30,14 @@ function AdminLayout({ page, setPage, children }) {
           onClick={() => setPage("movies")}
         >
           Фильмы
+        </button> 
+
+        <button className="admin-back-to-site-button" onClick={onClientClick}>
+          Вернуться на афишу
         </button>
       </aside>
 
-      <main className="admin-content">
-        {children}
-      </main>
+      <main className="admin-content">{children}</main>
     </div>
   );
 }

@@ -93,7 +93,7 @@ function CreateMoviePage({ onCreated, onCancel }) {
         await uploadMoviePoster(createdMovie.id, posterFile);
       }
 
-      alert("Фильм создан");
+    
 
       if (onCreated) {
         onCreated();
