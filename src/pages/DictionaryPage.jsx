@@ -300,6 +300,39 @@ function DictionaryPage() {
     } catch (err) {
   console.error(err);
 
+  const status = err.response?.status;
+
+  if (status === 403) {
+    if (
+      activeType === "genres" ||
+      activeType === "countries" ||
+      activeType === "directors" ||
+      activeType === "companies"
+    ) {
+      setError(
+        "Нельзя удалить запись, так как она уже используется в фильмах"
+      );
+
+      return;
+    }
+
+    if (activeType === "hallTypes") {
+      setError(
+        "Нельзя удалить тип зала, так как он уже используется в существующих залах"
+      );
+
+      return;
+    }
+
+    if (activeType === "seatTypes") {
+      setError(
+        "Нельзя удалить тип места, так как он уже используется в залах"
+      );
+
+      return;
+    }
+  }
+
   setError(getBackendErrorMessage(err));
 }
   };

@@ -25,20 +25,32 @@ function MoviesPage({ onCreate, onEdit }) {
   }, []);
 
   const handleDelete = (id) => {
-    if (!window.confirm("Удалить фильм?")) {
-      return;
-    }
+  if (!window.confirm("Удалить фильм?")) {
+    return;
+  }
 
-    deleteMovie(id)
-      .then(() => {
-        loadMovies();
-      })
-      .catch((err) => {
-  console.error(err);
+  setError("");
 
-  alert(getBackendErrorMessage(err));
-});
-  };
+  deleteMovie(id)
+    .then(() => {
+      loadMovies();
+    })
+    .catch((err) => {
+      console.error(err);
+
+      const status = err.response?.status;
+
+      if (status === 403) {
+        setError(
+          "Нельзя удалить фильм, так как он используется в сеансах"
+        );
+
+        return;
+      }
+
+      setError(getBackendErrorMessage(err));
+    });
+};
 
   const filteredMovies = movies.filter((movie) =>
     movie.title?.toLowerCase().includes(search.toLowerCase())

@@ -201,6 +201,16 @@ function SessionsPage() {
     } catch (err) {
   console.error(err);
 
+  const status = err.response?.status;
+
+  if (status === 403) {
+    setError(
+      "Нельзя удалить сеанс, так как на него уже есть бронирования"
+    );
+
+    return;
+  }
+
   setError(getBackendErrorMessage(err));
 }
   };
