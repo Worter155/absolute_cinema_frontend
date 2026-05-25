@@ -1,7 +1,34 @@
+import { useState } from "react";
+
 function AboutDevelopersPage({ onBack }) {
-  const openSystemInfo = () => {
-    window.open(`${window.location.origin}/система.html`, "_blank");
-  };
+  const [modalMessage, setModalMessage] = useState("");
+
+  const openSystemInfo = async () => {
+  const systemUrl = `${window.location.origin}/система.html`;
+
+  try {
+    const response = await fetch(systemUrl);
+
+    const text = await response.text();
+
+    const isReactApp =
+      text.includes('<div id="root"></div>') ||
+      text.includes("src=\"/src/main");
+
+    if (!response.ok || isReactApp) {
+      setModalMessage("Файл система.html не найден");
+      return;
+    }
+
+    window.open(systemUrl, "_blank");
+  } catch (err) {
+    console.error(err);
+
+    setModalMessage(
+      "Не удалось открыть страницу о системе"
+    );
+  }
+};
 
   return (
     <div className="developers-page">
@@ -49,6 +76,20 @@ function AboutDevelopersPage({ onBack }) {
           </button>
         </div>
       </div>
+
+      {modalMessage && (
+        <div className="custom-modal-overlay">
+          <div className="custom-modal">
+            <h3>Ошибка</h3>
+
+            <p>{modalMessage}</p>
+
+            <button onClick={() => setModalMessage("")}>
+              Понятно
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

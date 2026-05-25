@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createMovie, uploadMoviePoster } from "../api/movieApi";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 import {
   getGenres,
   getCountries,
@@ -29,11 +30,34 @@ function CreateMoviePage({ onCreated, onCancel }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getGenres().then((res) => setGenres(res.data)).catch(console.error);
-    getCountries().then((res) => setCountries(res.data)).catch(console.error);
-    getDirectors().then((res) => setDirectors(res.data)).catch(console.error);
-    getFilmCompanies().then((res) => setCompanies(res.data)).catch(console.error);
-  }, []);
+  const loadReferences = async () => {
+    try {
+      const [
+        genresResponse,
+        countriesResponse,
+        directorsResponse,
+        companiesResponse,
+      ] = await Promise.all([
+        getGenres(),
+        getCountries(),
+        getDirectors(),
+        getFilmCompanies(),
+      ]);
+
+      setGenres(genresResponse.data);
+      setCountries(countriesResponse.data);
+      setDirectors(directorsResponse.data);
+      setCompanies(companiesResponse.data);
+
+      setError("");
+    } catch (err) {
+      console.error(err);
+      setError(getBackendErrorMessage(err));
+    }
+  };
+
+  loadReferences();
+}, []);
 
   const handleChange = (e) => {
     setForm({
@@ -99,9 +123,10 @@ function CreateMoviePage({ onCreated, onCancel }) {
         onCreated();
       }
     } catch (err) {
-      console.error(err);
-      setError("Ошибка при создании фильма");
-    }
+  console.error(err);
+
+  setError(getBackendErrorMessage(err));
+}
   };
 
   return (

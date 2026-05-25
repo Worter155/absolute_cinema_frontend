@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 import {
   createBooking,
   getOccupiedSeats,
@@ -42,9 +43,10 @@ function SeatSelectionPage({ session, onBack, onBookingSuccess }) {
 
     setHallTypeMultiplier(Number(foundHallType?.priceMultiplier || 1));
   } catch (err) {
-    console.error(err);
-    setError("Не удалось загрузить коэффициенты цен");
-  }
+  console.error(err);
+
+  setError(getBackendErrorMessage(err));
+}
 };
 
   const movie = session.movie;
@@ -84,9 +86,10 @@ function SeatSelectionPage({ session, onBack, onBookingSuccess }) {
 
       setOccupiedSeatsIds(ids.filter(Boolean));
     } catch (err) {
-      console.error(err);
-      setError("Не удалось загрузить занятые места");
-    }
+  console.error(err);
+
+  setError(getBackendErrorMessage(err));
+}
   };
 
   useEffect(() => {
@@ -228,20 +231,10 @@ setTimeout(() => {
   }
 }, 700);
   } catch (err) {
-    console.error(err);
+  console.error(err);
 
-    const backendMessage =
-      err.response?.data?.message ||
-      err.response?.data?.error ||
-      err.response?.data?.detail;
-
-    if (backendMessage) {
-      setError("Ошибка бронирования: " + backendMessage);
-      return;
-    }
-
-    setError("Не удалось забронировать места");
-  }
+  setError(getBackendErrorMessage(err));
+}
 };
 
   return (

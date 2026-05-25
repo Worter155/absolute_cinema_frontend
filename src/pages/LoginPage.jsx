@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { login, getCurrentUser } from "../api/authApi";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 
 function LoginPage({ onLoginSuccess, onBack, onRegisterClick }) {
   const [form, setForm] = useState({
@@ -103,7 +104,7 @@ if (status === 401 || status === 403) {
 }
 
 if (backendMessage) {
-  setError("Ошибка авторизации: " + backendMessage);
+  setError(backendMessage);
   return;
 }
 

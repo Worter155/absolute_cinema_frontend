@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { register } from "../api/authApi";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 
 function RegisterPage({ onBackToLogin, onRegistered }) {
   const [form, setForm] = useState({
@@ -86,29 +87,10 @@ function RegisterPage({ onBackToLogin, onRegistered }) {
         onRegistered();
       }
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        err.response?.data?.detail;
-
-      if (backendMessage) {
-        setError(backendMessage);
-        return;
-      }
-
-      if (err.response?.data && typeof err.response.data === "object") {
-        const firstError = Object.values(err.response.data)[0];
-
-        if (firstError) {
-          setError(String(firstError));
-          return;
-        }
-      }
-
-      setError("Не удалось зарегистрироваться");
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   return (

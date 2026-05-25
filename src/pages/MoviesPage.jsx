@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getMovies, deleteMovie } from "../api/movieApi";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 
 function MoviesPage({ onCreate, onEdit }) {
   const [movies, setMovies] = useState([]);
@@ -13,9 +14,10 @@ function MoviesPage({ onCreate, onEdit }) {
         setError("");
       })
       .catch((err) => {
-        console.error(err);
-        setError("Не удалось загрузить фильмы");
-      });
+  console.error(err);
+
+  setError(getBackendErrorMessage(err));
+});
   };
 
   useEffect(() => {
@@ -32,9 +34,10 @@ function MoviesPage({ onCreate, onEdit }) {
         loadMovies();
       })
       .catch((err) => {
-        console.error(err);
-        alert("Ошибка при удалении фильма");
-      });
+  console.error(err);
+
+  alert(getBackendErrorMessage(err));
+});
   };
 
   const filteredMovies = movies.filter((movie) =>

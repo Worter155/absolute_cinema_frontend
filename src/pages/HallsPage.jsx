@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 import {
   getHalls,
   getHallById,
@@ -205,10 +206,6 @@ function HallsPage() {
       return;
     }
 
-    if (rows > 20 || columns > 26) {
-      setError("Для удобства максимум 20 рядов и 26 мест в ряду");
-      return;
-    }
 
     setSeatMap((prevMap) => {
       const nextMap = {};
@@ -276,21 +273,17 @@ function HallsPage() {
 
   const validateForm = () => {
     if (!form.title.trim()) return "Введите название зала";
-    if (!form.hallTypeId) return "Выберите тип зала";
+if (!form.hallTypeId) return "Выберите тип зала";
 
-    const rows = Number(form.rows);
-    const columns = Number(form.columns);
+const rows = Number(form.rows);
+const columns = Number(form.columns);
 
-    if (!rows || rows <= 0) return "Количество рядов должно быть больше 0";
-    if (!columns || columns <= 0) return "Количество мест должно быть больше 0";
+if (!rows || rows <= 0) return "Введите корректное число рядов";
+if (!columns || columns <= 0) return "Введите корректное число мест";
 
-    if (rows > 20 || columns > 26) {
-      return "Для удобства максимум 20 рядов и 26 мест в ряду";
-    }
-
-    if (!getDefaultSeatTypeId()) {
-      return "Не найден тип места";
-    }
+if (!getDefaultSeatTypeId()) {
+  return "Не найден тип места";
+}
 
     return "";
   };
@@ -379,15 +372,10 @@ function HallsPage() {
         await loadData(createdHallId);
       }
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        JSON.stringify(err.response?.data);
-
-      setError("Ошибка при сохранении: " + backendMessage);
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const handleDeleteHall = async (hallId) => {
@@ -400,15 +388,10 @@ function HallsPage() {
       await deleteHall(hallId);
       await loadData();
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        JSON.stringify(err.response?.data);
-
-      setError("Ошибка при удалении: " + backendMessage);
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const rowsArray = useMemo(() => {

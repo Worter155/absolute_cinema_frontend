@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 import {
   getMovieById,
   updateMovie,
@@ -102,9 +103,9 @@ function EditMoviePage({ movieId, onSaved, onCancel }) {
 
         setError("");
       } catch (err) {
-        console.error(err);
-        setError("Не удалось загрузить данные фильма");
-      } finally {
+  console.error(err);
+  setError(getBackendErrorMessage(err));
+} finally {
         setLoading(false);
       }
     }
@@ -180,15 +181,10 @@ function EditMoviePage({ movieId, onSaved, onCancel }) {
         onSaved();
       }
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        JSON.stringify(err.response?.data);
-
-      setError("Ошибка при изменении фильма: " + backendMessage);
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   if (loading) {

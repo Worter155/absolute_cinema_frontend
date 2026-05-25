@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getSessionsByDate } from "../api/referenceApi";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 
 function ClientHomePage({ onSelectSession }) {
   const [sessions, setSessions] = useState([]);
@@ -41,9 +42,12 @@ function ClientHomePage({ onSelectSession }) {
       setSelectedSessionId(null);
       setError("");
     } catch (err) {
-      console.error(err);
-      setError("Не удалось загрузить афишу");
-    }
+  console.error(err);
+
+  setError(
+    getBackendErrorMessage(err, "Не удалось загрузить афишу")
+  );
+}
   };
 
   useEffect(() => {

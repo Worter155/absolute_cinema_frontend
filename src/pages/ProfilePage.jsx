@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 import {
   deleteReservation,
   getMyReservations,
@@ -42,10 +43,11 @@ setProfileForm({
 
       setReservations(response.data || []);
       setError("");
-    } catch (err) {
-      console.error(err);
-      setError("Не удалось загрузить историю бронирования");
-    }
+   } catch (err) {
+  console.error(err);
+
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const handleProfileChange = (event) => {
@@ -103,15 +105,10 @@ localStorage.setItem("userEmail", profileForm.email);
   password: "",
 }));
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        err.response?.data?.detail;
-
-      setError(backendMessage || "Не удалось сохранить изменения");
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const handleCancelReservation = async () => {
@@ -139,18 +136,13 @@ localStorage.setItem("userEmail", profileForm.email);
 
     await loadReservations();
   } catch (err) {
-    console.error("DELETE RESERVATION ERROR:", err);
-    console.error("ERROR RESPONSE:", err.response?.data);
-    console.error("ERROR STATUS:", err.response?.status);
+  console.error("DELETE RESERVATION ERROR:", err);
+  console.error("ERROR RESPONSE:", err.response?.data);
+  console.error("ERROR STATUS:", err.response?.status);
 
-    const backendMessage =
-      err.response?.data?.message ||
-      err.response?.data?.error ||
-      err.response?.data?.detail;
-
-    setError(backendMessage || "Не удалось отменить бронь");
-    setReservationToCancel(null);
-  }
+  setError(getBackendErrorMessage(err));
+  setReservationToCancel(null);
+}
 };
 
   const formatDateTime = (dateTime) => {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 import {
   getGenres,
   createGenre,
@@ -160,10 +161,10 @@ function DictionaryPage() {
         setError("");
       })
       .catch((err) => {
-        console.error(err);
-        setItems([]);
-        setError("Не удалось загрузить данные");
-      });
+  console.error(err);
+  setItems([]);
+  setError(getBackendErrorMessage(err));
+});
   };
 
   useEffect(() => {
@@ -281,15 +282,10 @@ function DictionaryPage() {
       setDraft({});
       loadItems();
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        JSON.stringify(err.response?.data);
-
-      setError("Ошибка при сохранении: " + backendMessage);
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const handleDelete = async (id) => {
@@ -302,15 +298,10 @@ function DictionaryPage() {
       await current.remove(id);
       loadItems();
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        JSON.stringify(err.response?.data);
-
-      setError("Ошибка при удалении: " + backendMessage);
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const filteredItems = items.filter((item) => {

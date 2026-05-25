@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getBackendErrorMessage } from "../utils/errorUtils";
 import { getMovies } from "../api/movieApi";
 import {
   getHalls,
@@ -77,9 +78,10 @@ function SessionsPage() {
         hallId: prevForm.hallId || loadedHalls[0]?.id || "",
       }));
     } catch (err) {
-      console.error(err);
-      setError("Не удалось загрузить фильмы или залы");
-    }
+  console.error(err);
+
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const loadSessions = async () => {
@@ -91,9 +93,10 @@ function SessionsPage() {
     setSessions(response.data);
     setError("");
   } catch (err) {
-    console.error(err);
-    setError("Не удалось загрузить сеансы");
-  }
+  console.error(err);
+
+  setError(getBackendErrorMessage(err));
+}
 };
 
   useEffect(() => {
@@ -163,15 +166,10 @@ function SessionsPage() {
       await loadSessions(form.date);
       resetForm();
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        JSON.stringify(err.response?.data);
-
-      setError("Ошибка при сохранении сеанса: " + backendMessage);
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   const handleEdit = (session) => {
@@ -201,15 +199,10 @@ function SessionsPage() {
       await deleteSession(sessionId);
       await loadSessions(selectedDate);
     } catch (err) {
-      console.error(err);
+  console.error(err);
 
-      const backendMessage =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        JSON.stringify(err.response?.data);
-
-      setError("Ошибка при удалении сеанса: " + backendMessage);
-    }
+  setError(getBackendErrorMessage(err));
+}
   };
 
   return (
