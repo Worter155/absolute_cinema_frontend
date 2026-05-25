@@ -243,15 +243,15 @@ localStorage.setItem("userEmail", profileForm.email);
 
           <form onSubmit={handleSaveProfile} className="profile-form">
             <label>
-              Email
-              <input
-                name="email"
-                value={profileForm.email}
-                onChange={handleProfileChange}
-                type="email"
-                placeholder="Введите email"
-              />
-            </label>
+  Email
+  <input
+    name="email"
+    value={profileForm.email}
+    type="email"
+    disabled
+    className="disabled-input"
+  />
+</label>
 
             <label>
               ФИО
